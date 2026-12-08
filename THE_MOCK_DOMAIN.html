@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE MOCK DOMAIN — O Level Study Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #030712;
+    --bg2: #0A1028;
+    --panel: #0D1635;
+    --panel-hi: #15224A;
+    --ink: #E8F0FF;
+    --ink-dim: #8BA3D4;
+    --blue: #4FC3F7;
+    --blue-deep: #2B6CF6;
+    --violet: #9B6BFF;
+    --crimson: #FF4D6A;
+    --mint: #5EEAD4;
+    --gold: #FBBF24;
+    --line: rgba(143,163,214,0.14);
+    --radius: 12px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% -20%, rgba(79,195,247,0.12), transparent 50%),
+      radial-gradient(ellipse 60% 40% at 85% 10%, rgba(155,107,255,0.10), transparent 45%),
+      radial-gradient(circle at 50% 100%, rgba(43,108,246,0.08), transparent 40%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:90px;
+    min-height:100vh;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  /* Neon star field with twinkle */
+  body::before, body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+  }
+  body::before{
+    background-image:
+      radial-gradient(1.6px 1.6px at 8% 18%, rgba(255,255,255,0.9), transparent),
+      radial-gradient(1.4px 1.4px at 22% 62%, rgba(79,195,247,0.75), transparent),
+      radial-gradient(1px 1px at 48% 28%, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1.7px 1.7px at 68% 78%, rgba(155,107,255,0.7), transparent),
+      radial-gradient(1.2px 1.2px at 88% 12%, rgba(255,255,255,0.75), transparent),
+      radial-gradient(1.5px 1.5px at 12% 88%, rgba(94,234,212,0.55), transparent),
+      radial-gradient(1px 1px at 55% 48%, rgba(255,255,255,0.55), transparent),
+      radial-gradient(1.6px 1.6px at 92% 58%, rgba(79,195,247,0.65), transparent),
+      radial-gradient(1px 1px at 38% 8%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1.3px 1.3px at 28% 42%, rgba(155,107,255,0.55), transparent),
+      radial-gradient(1px 1px at 75% 35%, rgba(255,255,255,0.45), transparent),
+      radial-gradient(1.4px 1.4px at 5% 55%, rgba(79,195,247,0.5), transparent),
+      radial-gradient(1px 1px at 95% 90%, rgba(255,255,255,0.4), transparent);
+    animation: twinkleA 5.2s ease-in-out infinite;
+  }
+  body::after{
+    background-image:
+      radial-gradient(1.3px 1.3px at 15% 35%, rgba(255,255,255,0.7), transparent),
+      radial-gradient(1.5px 1.5px at 42% 72%, rgba(155,107,255,0.6), transparent),
+      radial-gradient(1px 1px at 65% 15%, rgba(79,195,247,0.65), transparent),
+      radial-gradient(1.4px 1.4px at 78% 48%, rgba(255,255,255,0.55), transparent),
+      radial-gradient(1.2px 1.2px at 33% 90%, rgba(94,234,212,0.5), transparent),
+      radial-gradient(1px 1px at 90% 25%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1.6px 1.6px at 58% 60%, rgba(79,195,247,0.45), transparent),
+      radial-gradient(1px 1px at 20% 10%, rgba(155,107,255,0.4), transparent);
+    animation: twinkleB 4.1s ease-in-out infinite;
+    opacity:0.9;
+  }
+  @keyframes twinkleA {
+    0%   { opacity: 0.55; filter: brightness(0.9); }
+    25%  { opacity: 1;    filter: brightness(1.35); }
+    50%  { opacity: 0.7;  filter: brightness(1.05); }
+    75%  { opacity: 0.95; filter: brightness(1.25); }
+    100% { opacity: 0.6;  filter: brightness(0.95); }
+  }
+  @keyframes twinkleB {
+    0%   { opacity: 0.4;  filter: brightness(0.85); }
+    20%  { opacity: 0.9;  filter: brightness(1.3); }
+    45%  { opacity: 0.55; filter: brightness(1); }
+    70%  { opacity: 1;    filter: brightness(1.4); }
+    100% { opacity: 0.45; filter: brightness(0.9); }
+  }
+
+  h1,h2,h3{font-family:'Orbitron', 'Anton', sans-serif; font-weight:700; letter-spacing:0.02em;}
+
+  .wrap{max-width:940px; margin:0 auto; padding:32px 18px 0; position:relative; z-index:1;}
+
+  header.hero{
+    display:flex; flex-direction:column; gap:4px;
+    padding-bottom:22px; border-bottom:1px solid var(--line);
+    margin-bottom:20px; position:relative;
+  }
+  header.hero .hero-img-wrap{
+    position:relative;
+    width:100%;
+    max-width:520px;
+    margin:8px 0 14px;
+    border-radius:14px;
+    overflow:hidden;
+    border:1px solid rgba(79,195,247,0.25);
+    box-shadow:
+      0 0 0 1px rgba(155,107,255,0.15),
+      0 12px 40px -12px rgba(79,195,247,0.35),
+      0 0 60px -20px rgba(155,107,255,0.4);
+  }
+  header.hero .hero-img-wrap img{
+    display:block;
+    width:100%;
+    height:auto;
+    max-height:220px;
+    object-fit:cover;
+    object-position:center 30%;
+  }
+  header.hero .hero-img-wrap::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg, transparent 40%, rgba(3,7,18,0.75) 100%);
+    pointer-events:none;
+  }
+  header.hero .eyebrow{
+    color:var(--blue); font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    font-family:'Orbitron', sans-serif; font-weight:500;
+  }
+  header.hero h1{
+    font-size:42px; line-height:1.05; margin:4px 0 0;
+    background:linear-gradient(105deg, var(--blue) 0%, var(--violet) 55%, #FF7EB6 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow:0 0 40px rgba(79,195,247,0.25);
+  }
+  header.hero p.sub{color:var(--ink-dim); font-size:14.5px; margin-top:10px; max-width:68ch; line-height:1.55;}
+
+  .bell{
+    position:absolute; top:0; right:0; width:44px; height:44px;
+    border-radius:50%; border:1px solid var(--line); background:var(--panel);
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    color:var(--blue); font-size:18px; transition:all 0.2s;
+  }
+  .bell:hover{border-color:var(--blue); box-shadow:0 0 16px rgba(79,195,247,0.3);}
+  .bell .dot{
+    position:absolute; top:9px; right:9px; width:8px; height:8px; border-radius:50%;
+    background:var(--crimson); display:none; box-shadow:0 0 6px var(--crimson);
+  }
+  .bell.has-new .dot{display:block;}
+
+  .main-tabs{display:flex; gap:10px; margin-top:18px;}
+  .main-tabs button{
+    flex:1; background:var(--panel); border:1px solid var(--line); color:var(--ink-dim);
+    font-family:'Orbitron', sans-serif; font-size:13px; letter-spacing:0.04em;
+    padding:14px 8px; border-radius:14px; cursor:pointer;
+    transition:all 0.18s;
+  }
+  .main-tabs button.active{
+    background:linear-gradient(125deg, var(--blue-deep), var(--violet));
+    color:#fff; border-color:transparent;
+    box-shadow:0 6px 24px -8px rgba(43,108,246,0.55);
+  }
+
+  .overall{
+    display:flex; align-items:center; gap:18px;
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:16px 18px; margin-top:16px;
+    box-shadow: 0 0 0 1px rgba(79,195,247,0.05), 0 12px 32px -18px rgba(79,195,247,0.35);
+  }
+  .overall .ring{position:relative; width:58px; height:58px; flex:none;}
+  .overall .ring svg{transform:rotate(-90deg);}
+  .overall .ring .pct{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:'Orbitron', sans-serif; font-size:13px; font-weight:700;
+  }
+  .overall .stats{flex:1;}
+  .overall .stats .num{font-family:'Orbitron', sans-serif; font-size:16px; font-weight:700;}
+  .overall .stats .label{color:var(--ink-dim); font-size:12px; margin-top:3px;}
+
+  nav.subtabs{display:flex; gap:7px; overflow-x:auto; padding:16px 0 0; margin-bottom:4px; scrollbar-width:none;}
+  nav.subtabs::-webkit-scrollbar{display:none;}
+  nav.subtabs button{
+    flex:none; background:transparent; border:1px solid var(--line); color:var(--ink-dim);
+    font-family:'Inter'; font-size:12.5px; font-weight:500; padding:9px 13px;
+    border-radius:999px; cursor:pointer; white-space:nowrap; transition:all 0.15s;
+  }
+  nav.subtabs button:hover{border-color:var(--blue); color:var(--ink);}
+  nav.subtabs button.active{
+    background:linear-gradient(90deg, var(--blue-deep), var(--violet));
+    border-color:transparent; color:#fff; font-weight:600;
+  }
+  nav.subtabs button .tag{display:block; font-size:10px; opacity:0.75; margin-top:1px;}
+
+  .view{display:none;}
+  .view.active{display:block;}
+
+  .note-banner{
+    background:rgba(155,107,255,0.09); border:1px solid rgba(155,107,255,0.28);
+    border-radius:var(--radius); padding:12px 15px; font-size:13px; color:var(--ink-dim);
+    margin:12px 0 16px; line-height:1.5;
+  }
+  .note-banner b{color:var(--violet);}
+
+  .day-block{margin-bottom:24px;}
+  .day-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom:9px; flex-wrap:wrap; gap:8px;
+  }
+  .day-head h2{font-size:17px; letter-spacing:0.03em;}
+  .day-progress{font-size:12px; color:var(--ink-dim);}
+  .day-progress b{color:var(--mint);}
+
+  .bar{height:5px; background:rgba(255,255,255,0.06); border-radius:99px; overflow:hidden; margin-bottom:11px;}
+  .bar-fill{height:100%; background:linear-gradient(90deg, var(--blue), var(--violet)); border-radius:99px; transition:width 0.35s ease;}
+
+  ul.tasks{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+
+  li.task{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:12px 14px; display:flex; gap:12px; align-items:flex-start;
+    transition:background 0.15s, border-color 0.15s, box-shadow 0.15s;
+  }
+  li.task:hover{border-color:rgba(79,195,247,0.25);}
+  li.task.done{
+    background:var(--panel-hi); border-color:rgba(94,234,212,0.32);
+    box-shadow:0 0 0 1px rgba(94,234,212,0.08);
+  }
+
+  .chk{
+    flex:none; width:22px; height:22px; margin-top:2px;
+    border-radius:7px; border:1.5px solid var(--ink-dim); background:transparent;
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+    color:transparent; font-size:13px; transition:all 0.15s;
+  }
+  li.task.done .chk{background:var(--mint); border-color:var(--mint); color:#062A24;}
+
+  .task-body{flex:1; min-width:0;}
+  .task-top{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;}
+  .time-range{font-family:'Orbitron', sans-serif; font-size:12px; color:var(--blue); letter-spacing:0.02em; white-space:nowrap;}
+  .subject-line{font-size:14px; font-weight:600; margin-top:3px; line-height:1.35;}
+  .subject-tag{color:var(--violet); font-weight:700;}
+  .duration{font-size:11px; color:var(--ink-dim); margin-top:4px;}
+
+  .status{
+    margin-top:7px; display:inline-flex; align-items:center; gap:5px;
+    font-size:11.5px; font-weight:600; padding:3px 9px; border-radius:99px;
+  }
+  .status.early{background:rgba(94,234,212,0.13); color:var(--mint);}
+  .status.ontime{background:rgba(79,195,247,0.13); color:var(--blue);}
+  .status.late{background:rgba(255,77,106,0.13); color:var(--crimson);}
+  .status.done{background:rgba(155,107,255,0.13); color:var(--violet);}
+
+  /* Homework */
+  .hw-form{
+    display:flex; gap:8px; flex-wrap:wrap; background:var(--panel); border:1px solid var(--line);
+    border-radius:var(--radius); padding:14px; margin-top:14px;
+  }
+  .hw-form input[type="text"]{
+    flex:2; min-width:150px; background:var(--bg2); border:1px solid var(--line); color:var(--ink);
+    padding:11px 12px; border-radius:9px; font-family:'Inter'; font-size:14px;
+  }
+  .hw-form input[type="date"]{
+    flex:1; min-width:135px; background:var(--bg2); border:1px solid var(--line); color:var(--ink);
+    padding:11px 12px; border-radius:9px; font-family:'Inter'; font-size:14px;
+  }
+  .hw-form button{
+    background:linear-gradient(90deg, var(--blue-deep), var(--violet)); color:#fff; border:none;
+    padding:11px 18px; border-radius:9px; font-family:'Orbitron', sans-serif; font-size:12px; cursor:pointer;
+    letter-spacing:0.03em;
+  }
+  .hw-group{margin-top:20px;}
+  .hw-group h3{font-size:14px; color:var(--blue); margin-bottom:8px; letter-spacing:0.04em;}
+  .hw-empty{color:var(--ink-dim); font-size:13.5px; margin-top:16px;}
+  .hw-item{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:12px 14px; display:flex; gap:12px; align-items:flex-start; margin-bottom:8px;
+  }
+  .hw-item.done{background:var(--panel-hi); border-color:rgba(94,234,212,0.32);}
+  .hw-item .task-body{flex:1;}
+  .hw-item .txt{font-size:14px; font-weight:600;}
+  .hw-item.done .txt{text-decoration:line-through; color:var(--ink-dim);}
+  .hw-del{
+    flex:none; background:none; border:none; color:var(--ink-dim); cursor:pointer; font-size:15px;
+  }
+  .hw-del:hover{color:var(--crimson);}
+
+  /* Pomodoro */
+  .timer-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:36px 20px; margin-top:16px; text-align:center;
+    box-shadow:0 0 40px -20px rgba(79,195,247,0.25);
+  }
+  .timer-mode{
+    display:inline-block; font-size:12px; font-weight:700; letter-spacing:0.1em;
+    padding:6px 16px; border-radius:99px; margin-bottom:18px;
+    background:rgba(79,195,247,0.14); color:var(--blue);
+    font-family:'Orbitron', sans-serif;
+  }
+  .timer-mode.short{background:rgba(94,234,212,0.14); color:var(--mint);}
+  .timer-mode.long{background:rgba(155,107,255,0.14); color:var(--violet);}
+  .timer-display{
+    font-family:'Orbitron', sans-serif; font-size:78px; line-height:1; font-weight:900;
+    background:linear-gradient(105deg, var(--blue) 0%, var(--violet) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    margin-bottom:22px; text-shadow:0 0 50px rgba(79,195,247,0.2);
+  }
+  .timer-controls{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:20px;}
+  .timer-controls button{
+    font-family:'Orbitron', sans-serif; font-size:13px; letter-spacing:0.03em;
+    padding:12px 20px; border-radius:10px; cursor:pointer; border:1px solid var(--line);
+    background:var(--panel-hi); color:var(--ink);
+  }
+  .timer-controls button.primary{
+    background:linear-gradient(90deg, var(--blue-deep), var(--violet)); color:#fff; border-color:transparent;
+  }
+  .timer-controls button:hover{border-color:var(--blue);}
+  .timer-dots{display:flex; gap:8px; justify-content:center; margin-bottom:6px;}
+  .timer-dots .dotc{
+    width:11px; height:11px; border-radius:50%; border:1.5px solid var(--ink-dim); background:transparent;
+  }
+  .timer-dots .dotc.filled{background:var(--mint); border-color:var(--mint); box-shadow:0 0 8px var(--mint);}
+  .timer-sub{color:var(--ink-dim); font-size:12.5px; margin-top:4px;}
+
+  .timer-settings{
+    display:flex; gap:14px; justify-content:center; flex-wrap:wrap;
+    margin-top:24px; padding-top:20px; border-top:1px solid var(--line);
+  }
+  .timer-settings label{
+    display:flex; flex-direction:column; gap:6px; font-size:11.5px; color:var(--ink-dim);
+    font-family:'Orbitron', sans-serif; letter-spacing:0.03em;
+  }
+  .timer-settings input{
+    width:68px; background:var(--bg2); border:1px solid var(--line); color:var(--ink);
+    padding:8px 10px; border-radius:8px; font-family:'Inter'; font-size:14px; text-align:center;
+  }
+
+  footer.note{
+    max-width:940px; margin:30px auto 0; padding:0 18px; color:var(--ink-dim); font-size:12px; line-height:1.6;
+  }
+  footer.note .reset{
+    background:none; border:1px solid var(--line); color:var(--ink-dim); padding:6px 13px;
+    border-radius:99px; font-size:11.5px; cursor:pointer; margin-top:10px; margin-right:8px;
+    font-family:'Orbitron', sans-serif; letter-spacing:0.02em;
+  }
+  footer.note .reset:hover{border-color:var(--crimson); color:var(--crimson);}
+
+  #toastStack{
+    position:fixed; top:16px; right:16px; z-index:999;
+    display:flex; flex-direction:column; gap:10px; max-width:330px;
+  }
+  .toast{
+    display:flex; gap:10px; align-items:flex-start;
+    background:linear-gradient(160deg, var(--panel-hi), var(--panel));
+    border:1px solid rgba(79,195,247,0.35);
+    border-radius:14px; padding:13px 14px;
+    box-shadow:0 14px 34px -14px rgba(79,195,247,0.45), 0 0 0 1px rgba(255,255,255,0.03);
+    animation: slideIn 0.35s ease;
+  }
+  @keyframes slideIn{ from{ transform:translateX(28px); opacity:0; } to{ transform:translateX(0); opacity:1; } }
+  .toast .avatar{
+    flex:none; width:38px; height:38px; border-radius:10px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Orbitron', sans-serif; font-size:14px; color:#06101F; font-weight:700;
+  }
+  .toast .body{flex:1; min-width:0;}
+  .toast .name{font-family:'Orbitron', sans-serif; font-size:12.5px; letter-spacing:0.03em;}
+  .toast .msg{font-size:12.5px; color:var(--ink-dim); margin-top:3px; line-height:1.4;}
+  .toast .close{flex:none; background:none; border:none; color:var(--ink-dim); cursor:pointer; font-size:14px;}
+
+  #feedPanel{
+    position:fixed; top:0; right:0; height:100%; width:320px; max-width:90vw;
+    background:var(--panel); border-left:1px solid var(--line);
+    transform:translateX(100%); transition:transform 0.25s ease; z-index:998;
+    padding:20px 16px; overflow-y:auto;
+  }
+  #feedPanel.open{transform:translateX(0);}
+  #feedPanel h3{font-family:'Orbitron', sans-serif; font-size:16px; margin-bottom:14px; color:var(--blue); letter-spacing:0.04em;}
+  .feed-item{display:flex; gap:10px; padding:11px 0; border-bottom:1px solid var(--line);}
+  .feed-item .avatar{
+    flex:none; width:34px; height:34px; border-radius:9px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Orbitron', sans-serif; font-size:12px; color:#06101F; font-weight:700;
+  }
+  .feed-item .name{font-family:'Orbitron', sans-serif; font-size:12px; letter-spacing:0.02em;}
+  .feed-item .msg{font-size:12px; color:var(--ink-dim); margin-top:2px; line-height:1.4;}
+  #feedClose{
+    background:none; border:1px solid var(--line); color:var(--ink-dim);
+    border-radius:99px; padding:5px 13px; font-size:12px; cursor:pointer; margin-bottom:8px;
+    font-family:'Orbitron', sans-serif;
+  }
+
+  @media (max-width: 560px){
+    header.hero h1{font-size:28px;}
+    header.hero .hero-img-wrap{max-width:100%;}
+    header.hero .hero-img-wrap img{max-height:160px;}
+    .overall{flex-direction:column; align-items:flex-start;}
+    .task-top{flex-direction:column;}
+    #toastStack{left:12px; right:12px; max-width:none;}
+    .timer-display{font-size:58px;}
+  }
+</style>
+</head>
+<body>
+
+<div id="toastStack"></div>
+<div id="feedPanel">
+  <button id="feedClose">Close</button>
+  <h3>DOMAIN FEED</h3>
+  <div id="feedList"></div>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="bell" id="bellBtn">🔔<span class="dot"></span></div>
+    <span class="eyebrow">9 Dec 2026 — 11 Mar 2027 · O LEVEL MOCKS</span>
+    <h1>THE MOCK DOMAIN</h1>
+    <div class="hero-img-wrap">
+      <img src="gojo-header.jpg" alt="Gojo Satoru — Limitless">
+    </div>
+    <p class="sub">Channel Gojo’s Limitless confidence to tackle the hardest topics, and Megumi’s Ten Shadows discipline to stay grounded and consistent. Expand your domain, summon your focus, and get it done.</p>
+  </header>
+
+  <div class="main-tabs">
+    <button class="mt-btn active" data-view="study">📘 STUDY PLAN</button>
+    <button class="mt-btn" data-view="homework">📝 HOMEWORK</button>
+    <button class="mt-btn" data-view="timer">⏱️ FOCUS TIMER</button>
+  </div>
+
+  <div class="overall" id="overallBar">
+    <div class="ring">
+      <svg width="58" height="58" viewBox="0 0 58 58">
+        <circle cx="29" cy="29" r="24" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="6"/>
+        <circle id="ringFill" cx="29" cy="29" r="24" fill="none" stroke="#4FC3F7" stroke-width="6"
+          stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8"/>
+      </svg>
+      <div class="pct" id="overallPct">0%</div>
+    </div>
+    <div class="stats">
+      <div class="num" id="overallNum">0 of 0 tasks done</div>
+      <div class="label" id="overallLabel">across the whole study plan</div>
+    </div>
+  </div>
+
+  <!-- STUDY VIEW -->
+  <div class="view active" id="view-study">
+    <nav class="subtabs" id="weekNav"></nav>
+    <div id="weekContainer"></div>
+  </div>
+
+  <!-- HOMEWORK VIEW -->
+  <div class="view" id="view-homework">
+    <div class="hw-form">
+      <input type="text" id="hwText" placeholder="e.g. Chemistry worksheet Q1–10 or Bio diagram practice">
+      <input type="date" id="hwDate">
+      <button id="hwAddBtn">ADD TO LIST</button>
+    </div>
+    <div id="hwContainer"></div>
+  </div>
+
+  <!-- TIMER VIEW -->
+  <div class="view" id="view-timer">
+    <div class="timer-card">
+      <div class="timer-mode" id="timerModeLabel">WORK</div>
+      <div class="timer-display" id="timerDisplay">25:00</div>
+      <div class="timer-controls">
+        <button class="primary" id="timerStartBtn">Start</button>
+        <button id="timerPauseBtn">Pause</button>
+        <button id="timerResetBtn">Reset</button>
+        <button id="timerSkipBtn">Skip</button>
+      </div>
+      <div class="timer-dots" id="timerDots"></div>
+      <div class="timer-sub" id="timerSub">0 focus sessions completed today</div>
+
+      <div class="timer-settings">
+        <label>Work (min)<input type="number" id="setWork" min="1" max="120"></label>
+        <label>Short break<input type="number" id="setShort" min="1" max="60"></label>
+        <label>Long break<input type="number" id="setLong" min="1" max="90"></label>
+        <label>Sessions / long<input type="number" id="setCycle" min="1" max="12"></label>
+      </div>
+    </div>
+  </div>
+
+  <footer class="note">
+    Progress is saved automatically in this browser. Close and reopen — everything stays.
+    <br>
+    <button class="reset" id="resetStudyBtn">Clear study progress</button>
+    <button class="reset" id="resetHwBtn">Clear homework list</button>
+  </footer>
+</div>
+
+<script>
+/* ============== JJK CREW ============== */
+const crew = [
+  { name:"Gojo Satoru", init:"五", color:"#4FC3F7", lines:[
+    "Throughout heaven and earth, you alone are the honoured one — now prove it with this session.",
+    "Infinity is between you and failure. Just keep going.",
+    "You already know the technique. Execute it.",
+    "Domain Expansion: Focus. Nothing gets in."
+  ]},
+  { name:"Megumi Fushiguro", init:"伏", color:"#3B6EF2", lines:[
+    "Don't overthink it. Open the book, start with the first line, keep going.",
+    "Consistency beats intensity. One solid block is better than three half-hearted ones.",
+    "You already know what to do. Just execute.",
+    "Shadows follow those who move. Move."
+  ]},
+  { name:"Yuji Itadori", init:"虎", color:"#FF4D6A", lines:[
+    "I'm gonna eat this chapter the same way I ate those fingers — no hesitation!",
+    "We're the strongest when we don't quit. One more page.",
+    "Even Sukuna would respect this grind. Keep swinging.",
+    "Brother, you got this. Black Flash your notes!"
+  ]},
+  { name:"Nobara Kugisaki", init:"釘", color:"#FBBF24", lines:[
+    "Don't half-ass it. If you're going to study, do it properly.",
+    "Looking good is temporary. Looking smart is forever. Get back to it.",
+    "I'd rather die than fail because I was lazy. Same energy for you.",
+    "Nail this topic. Literally."
+  ]},
+  { name:"Sukuna", init:"宿", color:"#9B6BFF", lines:[
+    "Pathetic. Finish the block or don't waste my time.",
+    "You call that effort? Do it again. Harder.",
+    "The weak die. The strong revise. Which are you?",
+    "Kneel before the schedule. Then conquer it."
+  ]},
+  { name:"Shoko Ieiri", init:"家", color:"#5EEAD4", lines:[
+    "Take the break when it's time. Then return sharper.",
+    "Healing requires rest — but only after the work is done.",
+    "Your brain needs recovery too. Short break, then back.",
+    "Don't burn out before the real battle."
+  ]}
+];
+
+function pickCheer(){
+  const c = crew[Math.floor(Math.random()*crew.length)];
+  const line = c.lines[Math.floor(Math.random()*c.lines.length)];
+  return { name:c.name, init:c.init, color:c.color, msg:line };
+}
+
+/* ============== STUDY DATA ============== */
+/* Time blocks are realistic evening slots. Weekdays ≈2.5h, Weekends ≈3.5h */
+const studyWeeks = [
+  {
+    id: "wk1",
+    label: "Week 1 · 9–15 Dec",
+    days: [
+      {
+        dateISO: "2026-12-09", dateLabel: "Wed 9 Dec",
+        tasks: [
+          { id:"t01", start:"17:00", end:"18:20", subject:"Biology", detail:"1 Cells — structure, organelles, specialised cells" },
+          { id:"t02", start:"18:25", end:"19:05", subject:"Maths", detail:"Number — types, order, standard form, rounding" },
+          { id:"t03", start:"19:10", end:"19:40", subject:"English", detail:"Comprehension practice — explicit & implicit meaning" }
+        ]
+      },
+      {
+        dateISO: "2026-12-10", dateLabel: "Thu 10 Dec",
+        tasks: [
+          { id:"t04", start:"17:00", end:"18:10", subject:"Chemistry", detail:"1 States of matter — kinetic theory, heating curves" },
+          { id:"t05", start:"18:15", end:"19:05", subject:"Physics", detail:"1.1–1.2 Motion — speed, velocity, acceleration, graphs" },
+          { id:"t06", start:"19:10", end:"19:40", subject:"Islamiyat", detail:"Major themes of the Qur’an — start 15 passages" }
+        ]
+      },
+      {
+        dateISO: "2026-12-11", dateLabel: "Fri 11 Dec",
+        tasks: [
+          { id:"t07", start:"17:00", end:"18:10", subject:"Biology", detail:"2 Classification — kingdoms, dichotomous keys" },
+          { id:"t08", start:"18:15", end:"19:05", subject:"Env Management", detail:"1 Rocks and minerals — types, extraction, impacts" },
+          { id:"t09", start:"19:10", end:"19:40", subject:"Computer Science", detail:"Data representation — binary, hex, images, sound" }
+        ]
+      },
+      {
+        dateISO: "2026-12-12", dateLabel: "Sat 12 Dec",
+        tasks: [
+          { id:"t10", start:"15:00", end:"16:30", subject:"Chemistry", detail:"2 Atoms, elements & compounds — structure, bonding intro" },
+          { id:"t11", start:"16:40", end:"17:50", subject:"Physics", detail:"1.3–1.5 Forces — Newton’s laws, friction, moments" },
+          { id:"t12", start:"18:00", end:"18:50", subject:"English", detail:"Use of Language — writer’s effects & influence" }
+        ]
+      },
+      {
+        dateISO: "2026-12-13", dateLabel: "Sun 13 Dec",
+        tasks: [
+          { id:"t13", start:"15:00", end:"16:30", subject:"Biology", detail:"3 Movement into & out of cells — diffusion, osmosis, active transport" },
+          { id:"t14", start:"16:40", end:"17:50", subject:"Islamiyat", detail:"Qur’an themes + history of revelation (610–632)" },
+          { id:"t15", start:"18:00", end:"18:50", subject:"Maths", detail:"Algebra & graphs — expressions, equations, graphs start" }
+        ]
+      },
+      {
+        dateISO: "2026-12-14", dateLabel: "Mon 14 Dec",
+        tasks: [
+          { id:"t16", start:"17:00", end:"18:20", subject:"Chemistry", detail:"2 finish + 3 Stoichiometry start — formulae, equations" },
+          { id:"t17", start:"18:25", end:"19:10", subject:"Physics", detail:"1.5–1.6 Forces / Momentum" },
+          { id:"t18", start:"19:15", end:"19:40", subject:"Env Management", detail:"2 Energy and the environment" }
+        ]
+      },
+      {
+        dateISO: "2026-12-15", dateLabel: "Tue 15 Dec",
+        tasks: [
+          { id:"t19", start:"17:00", end:"18:15", subject:"Biology", detail:"4 Biological molecules — carbs, proteins, lipids, tests" },
+          { id:"t20", start:"18:20", end:"19:05", subject:"Computer Science", detail:"Data transmission — packets, error checking, encryption" },
+          { id:"t21", start:"19:10", end:"19:40", subject:"English", detail:"Summary writing practice" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "wk2",
+    label: "Week 2 · 16–22 Dec",
+    days: [
+      {
+        dateISO: "2026-12-16", dateLabel: "Wed 16 Dec",
+        tasks: [
+          { id:"t22", start:"17:00", end:"18:10", subject:"Physics", detail:"1.7 Energy, work & power — conservation, efficiency" },
+          { id:"t23", start:"18:15", end:"19:05", subject:"Islamiyat", detail:"History & importance of the Qur’an (compilation under Caliphs)" },
+          { id:"t24", start:"19:10", end:"19:40", subject:"Maths", detail:"Algebra & graphs continue" }
+        ]
+      },
+      {
+        dateISO: "2026-12-17", dateLabel: "Thu 17 Dec",
+        tasks: [
+          { id:"t25", start:"17:00", end:"18:30", subject:"Chemistry", detail:"3 Stoichiometry — mole calculations (extra time)" },
+          { id:"t26", start:"18:35", end:"19:15", subject:"Biology", detail:"5 Enzymes — properties, factors, lock & key" },
+          { id:"t27", start:"19:20", end:"19:40", subject:"Env Management", detail:"3 Agriculture and the environment" }
+        ]
+      },
+      {
+        dateISO: "2026-12-18", dateLabel: "Fri 18 Dec",
+        tasks: [
+          { id:"t28", start:"17:00", end:"18:10", subject:"Biology", detail:"5 Enzymes finish + review questions" },
+          { id:"t29", start:"18:15", end:"19:05", subject:"Physics", detail:"1.8 Pressure — solids, liquids, gases" },
+          { id:"t30", start:"19:10", end:"19:40", subject:"Computer Science", detail:"Hardware — CPU, memory, input/output" }
+        ]
+      },
+      {
+        dateISO: "2026-12-19", dateLabel: "Sat 19 Dec",
+        tasks: [
+          { id:"t31", start:"15:00", end:"16:30", subject:"Islamiyat", detail:"Qur’an themes finish + importance & use" },
+          { id:"t32", start:"16:40", end:"17:50", subject:"Chemistry", detail:"3 Stoichiometry finish + practice calculations" },
+          { id:"t33", start:"18:00", end:"18:50", subject:"English", detail:"Directed Writing intro — speech / letter / article" }
+        ]
+      },
+      {
+        dateISO: "2026-12-20", dateLabel: "Sun 20 Dec",
+        tasks: [
+          { id:"t34", start:"15:00", end:"16:20", subject:"Biology", detail:"Past paper questions — Chapters 1–5" },
+          { id:"t35", start:"16:30", end:"17:40", subject:"Physics", detail:"Full Chapter 1 review + past paper questions" },
+          { id:"t36", start:"17:50", end:"18:50", subject:"Maths", detail:"Coordinate geometry start" }
+        ]
+      },
+      {
+        dateISO: "2026-12-21", dateLabel: "Mon 21 Dec",
+        tasks: [
+          { id:"t37", start:"17:00", end:"18:20", subject:"Chemistry", detail:"4 Electrochemistry — electrolysis, cells" },
+          { id:"t38", start:"18:25", end:"19:10", subject:"Env Management", detail:"4 Water and its management" },
+          { id:"t39", start:"19:15", end:"19:40", subject:"English", detail:"Comprehension practice" }
+        ]
+      },
+      {
+        dateISO: "2026-12-22", dateLabel: "Tue 22 Dec",
+        tasks: [
+          { id:"t40", start:"17:00", end:"18:15", subject:"Biology", detail:"6 Plant nutrition — photosynthesis, limiting factors" },
+          { id:"t41", start:"18:20", end:"19:10", subject:"Physics", detail:"2 Thermal physics start — temperature, heat, expansion" },
+          { id:"t42", start:"19:15", end:"19:40", subject:"Computer Science", detail:"Software — OS, applications, interfaces" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "wk3",
+    label: "Week 3 · 23–29 Dec",
+    days: [
+      {
+        dateISO: "2026-12-23", dateLabel: "Wed 23 Dec",
+        tasks: [
+          { id:"t43", start:"17:00", end:"18:10", subject:"Islamiyat", detail:"Life of the Prophet (pbuh) — Makkah period start" },
+          { id:"t44", start:"18:15", end:"19:05", subject:"Chemistry", detail:"4 Electrochemistry finish" },
+          { id:"t45", start:"19:10", end:"19:40", subject:"Maths", detail:"Coordinate geometry continue" }
+        ]
+      },
+      {
+        dateISO: "2026-12-24", dateLabel: "Thu 24 Dec",
+        tasks: [
+          { id:"t46", start:"17:00", end:"18:10", subject:"Biology", detail:"7 Transport in flowering plants — xylem, phloem, transpiration" },
+          { id:"t47", start:"18:15", end:"19:05", subject:"Physics", detail:"2 Thermal physics continue — specific heat, latent heat" },
+          { id:"t48", start:"19:10", end:"19:40", subject:"Env Management", detail:"5 Oceans and fisheries" }
+        ]
+      },
+      {
+        dateISO: "2026-12-25", dateLabel: "Fri 25 Dec",
+        tasks: [
+          { id:"t49", start:"17:00", end:"18:10", subject:"Chemistry", detail:"5 Chemical energetics — exo/endo, enthalpy diagrams" },
+          { id:"t50", start:"18:15", end:"19:05", subject:"Biology", detail:"8 Human nutrition start — diet, digestion" },
+          { id:"t51", start:"19:10", end:"19:40", subject:"English", detail:"Narrative writing intro" }
+        ]
+      },
+      {
+        dateISO: "2026-12-26", dateLabel: "Sat 26 Dec",
+        tasks: [
+          { id:"t52", start:"15:00", end:"16:30", subject:"Physics", detail:"2 Thermal physics finish + past paper questions" },
+          { id:"t53", start:"16:40", end:"17:50", subject:"Islamiyat", detail:"Life of the Prophet — continued" },
+          { id:"t54", start:"18:00", end:"18:50", subject:"Maths", detail:"Geometry start — angles, polygons, circle theorems" }
+        ]
+      },
+      {
+        dateISO: "2026-12-27", dateLabel: "Sun 27 Dec",
+        tasks: [
+          { id:"t55", start:"15:00", end:"16:30", subject:"Biology", detail:"8 Human nutrition finish — enzymes, absorption, balanced diet" },
+          { id:"t56", start:"16:40", end:"17:50", subject:"Chemistry", detail:"6 Chemical reactions — rate, equilibrium intro" },
+          { id:"t57", start:"18:00", end:"18:50", subject:"Computer Science", detail:"The internet & its uses — security, ethics" }
+        ]
+      },
+      {
+        dateISO: "2026-12-28", dateLabel: "Mon 28 Dec",
+        tasks: [
+          { id:"t58", start:"17:00", end:"18:10", subject:"Biology", detail:"9 Human gas exchange — lungs, breathing, smoking effects" },
+          { id:"t59", start:"18:15", end:"19:05", subject:"Physics", detail:"3 Waves start — properties, sound" },
+          { id:"t60", start:"19:10", end:"19:40", subject:"Env Management", detail:"6 Managing natural hazards" }
+        ]
+      },
+      {
+        dateISO: "2026-12-29", dateLabel: "Tue 29 Dec",
+        tasks: [
+          { id:"t61", start:"17:00", end:"18:20", subject:"Chemistry", detail:"6 Rate of reaction + equilibrium" },
+          { id:"t62", start:"18:25", end:"19:10", subject:"Islamiyat", detail:"Life of the Prophet — Madina period" },
+          { id:"t63", start:"19:15", end:"19:40", subject:"English", detail:"Directed Writing practice" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "wk4",
+    label: "Week 4 · 30 Dec – 5 Jan",
+    days: [
+      {
+        dateISO: "2026-12-30", dateLabel: "Wed 30 Dec",
+        tasks: [
+          { id:"t64", start:"17:00", end:"18:10", subject:"Biology", detail:"10 Respiration — aerobic, anaerobic, energy transfer" },
+          { id:"t65", start:"18:15", end:"19:05", subject:"Physics", detail:"3 Waves — light, reflection, refraction, lenses" },
+          { id:"t66", start:"19:10", end:"19:40", subject:"Maths", detail:"Mensuration — area, volume, surface area" }
+        ]
+      },
+      {
+        dateISO: "2026-12-31", dateLabel: "Thu 31 Dec",
+        tasks: [
+          { id:"t67", start:"17:00", end:"18:30", subject:"Review + PP", detail:"Past paper questions — Bio 6–10, Chem 4–6, Phys 1–2" },
+          { id:"t68", start:"18:35", end:"19:15", subject:"Islamiyat", detail:"First Islamic community & early Caliphs start" },
+          { id:"t69", start:"19:20", end:"19:40", subject:"English", detail:"Light practice / reflection on year" }
+        ]
+      },
+      {
+        dateISO: "2027-01-01", dateLabel: "Fri 1 Jan",
+        tasks: [
+          { id:"t70", start:"17:00", end:"18:15", subject:"Biology", detail:"11 Transport in humans — heart, blood vessels, blood" },
+          { id:"t71", start:"18:20", end:"19:10", subject:"Chemistry", detail:"7 Acids, bases and salts" },
+          { id:"t72", start:"19:15", end:"19:40", subject:"Computer Science", detail:"Automated systems / emerging tech overview" }
+        ]
+      },
+      {
+        dateISO: "2027-01-02", dateLabel: "Sat 2 Jan",
+        tasks: [
+          { id:"t73", start:"15:00", end:"16:30", subject:"Physics", detail:"3 Waves finish + past paper questions" },
+          { id:"t74", start:"16:40", end:"17:50", subject:"Islamiyat", detail:"Companions of the Prophet & early history" },
+          { id:"t75", start:"18:00", end:"18:50", subject:"Maths", detail:"Trigonometry start — ratios, applications" }
+        ]
+      },
+      {
+        dateISO: "2027-01-03", dateLabel: "Sun 3 Jan",
+        tasks: [
+          { id:"t76", start:"15:00", end:"16:30", subject:"Biology", detail:"12 Disease and immunity — pathogens, defence, vaccines" },
+          { id:"t77", start:"16:40", end:"17:50", subject:"Chemistry", detail:"7 Acids/bases finish + practice" },
+          { id:"t78", start:"18:00", end:"18:50", subject:"Env Management", detail:"7 Atmosphere and human activity" }
+        ]
+      },
+      {
+        dateISO: "2027-01-04", dateLabel: "Mon 4 Jan",
+        tasks: [
+          { id:"t79", start:"17:00", end:"18:15", subject:"Biology", detail:"13 Excretion — kidney, dialysis, homeostasis link" },
+          { id:"t80", start:"18:20", end:"19:10", subject:"Physics", detail:"4 Electricity start — current, voltage, resistance" },
+          { id:"t81", start:"19:15", end:"19:40", subject:"English", detail:"Summary + language effects" }
+        ]
+      },
+      {
+        dateISO: "2027-01-05", dateLabel: "Tue 5 Jan",
+        tasks: [
+          { id:"t82", start:"17:00", end:"18:15", subject:"Chemistry", detail:"8 The Periodic Table — groups, trends" },
+          { id:"t83", start:"18:20", end:"19:10", subject:"Islamiyat", detail:"Hadiths — start set of 20" },
+          { id:"t84", start:"19:15", end:"19:40", subject:"Maths", detail:"Trigonometry continue" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "wk5",
+    label: "Week 5 · 6–12 Jan",
+    days: [
+      {
+        dateISO: "2027-01-06", dateLabel: "Wed 6 Jan",
+        tasks: [
+          { id:"t85", start:"17:00", end:"18:20", subject:"Biology", detail:"14 Coordination & control — nervous system, reflex, hormones" },
+          { id:"t86", start:"18:25", end:"19:10", subject:"Physics", detail:"4 Electricity — series/parallel, power, safety" },
+          { id:"t87", start:"19:15", end:"19:40", subject:"Env Management", detail:"8 Human population" }
+        ]
+      },
+      {
+        dateISO: "2027-01-07", dateLabel: "Thu 7 Jan",
+        tasks: [
+          { id:"t88", start:"17:00", end:"18:15", subject:"Chemistry", detail:"9 Metals — reactivity, extraction, uses" },
+          { id:"t89", start:"18:20", end:"19:10", subject:"Computer Science", detail:"7 Algorithm design & problem-solving" },
+          { id:"t90", start:"19:15", end:"19:40", subject:"English", detail:"Directed Writing — argumentative" }
+        ]
+      },
+      {
+        dateISO: "2027-01-08", dateLabel: "Fri 8 Jan",
+        tasks: [
+          { id:"t91", start:"17:00", end:"18:15", subject:"Biology", detail:"14 finish + 15 Coordination in plants — tropisms, hormones" },
+          { id:"t92", start:"18:20", end:"19:10", subject:"Physics", detail:"4 Electromagnetic effects start" },
+          { id:"t93", start:"19:15", end:"19:40", subject:"Islamiyat", detail:"Hadiths continue + history of Hadiths" }
+        ]
+      },
+      {
+        dateISO: "2027-01-09", dateLabel: "Sat 9 Jan",
+        tasks: [
+          { id:"t94", start:"15:00", end:"16:30", subject:"Chemistry", detail:"9 Metals finish + past paper questions" },
+          { id:"t95", start:"16:40", end:"17:50", subject:"Biology", detail:"Past paper questions — Ch 11–15" },
+          { id:"t96", start:"18:00", end:"18:50", subject:"Maths", detail:"Transformations & vectors start" }
+        ]
+      },
+      {
+        dateISO: "2027-01-10", dateLabel: "Sun 10 Jan",
+        tasks: [
+          { id:"t97", start:"15:00", end:"16:30", subject:"Physics", detail:"4 Electricity & magnetism heavy practice" },
+          { id:"t98", start:"16:40", end:"17:50", subject:"Islamiyat", detail:"Articles of Faith start" },
+          { id:"t99", start:"18:00", end:"18:50", subject:"Computer Science", detail:"8 Programming — constructs, arrays, procedures" }
+        ]
+      },
+      {
+        dateISO: "2027-01-11", dateLabel: "Mon 11 Jan",
+        tasks: [
+          { id:"t100", start:"17:00", end:"18:15", subject:"Biology", detail:"16 Development of organisms — sexual/asexual, growth" },
+          { id:"t101", start:"18:20", end:"19:10", subject:"Chemistry", detail:"10 Chemistry of the environment" },
+          { id:"t102", start:"19:15", end:"19:40", subject:"English", detail:"Descriptive writing practice" }
+        ]
+      },
+      {
+        dateISO: "2027-01-12", dateLabel: "Tue 12 Jan",
+        tasks: [
+          { id:"t103", start:"17:00", end:"18:15", subject:"Physics", detail:"5 Nuclear physics start — atoms, radioactivity" },
+          { id:"t104", start:"18:20", end:"19:10", subject:"Islamiyat", detail:"Articles of Faith continue + Pillars start" },
+          { id:"t105", start:"19:15", end:"19:40", subject:"Env Management", detail:"9 Natural ecosystems and human activity" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "wk6",
+    label: "Week 6 · 13–19 Jan",
+    days: [
+      {
+        dateISO: "2027-01-13", dateLabel: "Wed 13 Jan",
+        tasks: [
+          { id:"t106", start:"17:00", end:"18:20", subject:"Biology", detail:"17 Inheritance — genes, chromosomes, Mendel, variation" },
+          { id:"t107", start:"18:25", end:"19:10", subject:"Chemistry", detail:"11 Organic chemistry start — alkanes, alkenes" },
+          { id:"t108", start:"19:15", end:"19:40", subject:"Maths", detail:"Probability" }
+        ]
+      },
+      {
+        dateISO: "2027-01-14", dateLabel: "Thu 14 Jan",
+        tasks: [
+          { id:"t109", start:"17:00", end:"18:15", subject:"Physics", detail:"5 Nuclear — half-life, uses, dangers" },
+          { id:"t110", start:"18:20", end:"19:10", subject:"Computer Science", detail:"9 Databases — tables, queries, data types" },
+          { id:"t111", start:"19:15", end:"19:40", subject:"English", detail:"Paper 1 full skills drill" }
+        ]
+      },
+      {
+        dateISO: "2027-01-15", dateLabel: "Fri 15 Jan",
+        tasks: [
+          { id:"t112", start:"17:00", end:"18:20", subject:"Biology", detail:"18 Biotechnology & genetic modification" },
+          { id:"t113", start:"18:25", end:"19:10", subject:"Chemistry", detail:"11 Organic — alcohols, carboxylic acids, polymers" },
+          { id:"t114", start:"19:15", end:"19:40", subject:"Islamiyat", detail:"Pillars of Islam deepen" }
+        ]
+      },
+      {
+        dateISO: "2027-01-16", dateLabel: "Sat 16 Jan",
+        tasks: [
+          { id:"t115", start:"15:00", end:"16:30", subject:"Biology", detail:"19 Relationships of organisms with environment + PP" },
+          { id:"t116", start:"16:40", end:"17:50", subject:"Physics", detail:"6 Space physics start" },
+          { id:"t117", start:"18:00", end:"18:50", subject:"Maths", detail:"Statistics start" }
+        ]
+      },
+      {
+        dateISO: "2027-01-17", dateLabel: "Sun 17 Jan",
+        tasks: [
+          { id:"t118", start:"15:00", end:"16:30", subject:"Chemistry", detail:"12 Experimental techniques & chemical analysis" },
+          { id:"t119", start:"16:40", end:"17:50", subject:"Islamiyat", detail:"Caliphs + full review of major themes" },
+          { id:"t120", start:"18:00", end:"18:50", subject:"Computer Science", detail:"10 Boolean logic + full review" }
+        ]
+      },
+      {
+        dateISO: "2027-01-18", dateLabel: "Mon 18 Jan",
+        tasks: [
+          { id:"t121", start:"17:00", end:"18:20", subject:"Physics", detail:"6 Space physics finish + past paper questions" },
+          { id:"t122", start:"18:25", end:"19:10", subject:"Biology", detail:"Full syllabus weak areas review" },
+          { id:"t123", start:"19:15", end:"19:40", subject:"English", detail:"Narrative / descriptive timed" }
+        ]
+      },
+      {
+        dateISO: "2027-01-19", dateLabel: "Tue 19 Jan",
+        tasks: [
+          { id:"t124", start:"17:00", end:"18:15", subject:"Chemistry", detail:"Full review + organic & stoichiometry drill" },
+          { id:"t125", start:"18:20", end:"19:10", subject:"Env Management", detail:"Full topics 1–9 quick pass" },
+          { id:"t126", start:"19:15", end:"19:40", subject:"Maths", detail:"Statistics finish + mixed practice" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "wk7",
+    label: "Week 7 · 20–26 Jan",
+    days: [
+      {
+        dateISO: "2027-01-20", dateLabel: "Wed 20 Jan",
+        tasks: [
+          { id:"t127", start:"17:00", end:"18:20", subject:"Islamiyat", detail:"Full Hadith + Qur’an passage revision" },
+          { id:"t128", start:"18:25", end:"19:10", subject:"Physics", detail:"Mixed past paper questions (all topics)" },
+          { id:"t129", start:"19:15", end:"19:40", subject:"Computer Science", detail:"Programming & algorithm past paper style" }
+        ]
+      },
+      {
+        dateISO: "2027-01-21", dateLabel: "Thu 21 Jan",
+        tasks: [
+          { id:"t130", start:"17:00", end:"18:20", subject:"Biology", detail:"Diagrams + processes deep revision (heart, kidney, neuron)" },
+          { id:"t131", start:"18:25", end:"19:10", subject:"Chemistry", detail:"Calculations & practical techniques drill" },
+          { id:"t132", start:"19:15", end:"19:40", subject:"English", detail:"Directed Writing timed piece" }
+        ]
+      },
+      {
+        dateISO: "2027-01-22", dateLabel: "Fri 22 Jan",
+        tasks: [
+          { id:"t133", start:"17:00", end:"18:15", subject:"Physics", detail:"Electricity & nuclear deep revision" },
+          { id:"t134", start:"18:20", end:"19:10", subject:"Islamiyat", detail:"History + Articles of Faith + Pillars drill" },
+          { id:"t135", start:"19:15", end:"19:40", subject:"Maths", detail:"Mixed paper practice" }
+        ]
+      },
+      {
+        dateISO: "2027-01-23", dateLabel: "Sat 23 Jan",
+        tasks: [
+          { id:"t136", start:"15:00", end:"16:30", subject:"Biology", detail:"Full Paper 1 style past paper (timed)" },
+          { id:"t137", start:"16:40", end:"17:50", subject:"Chemistry", detail:"Full Paper 2 style past paper (timed)" },
+          { id:"t138", start:"18:00", end:"18:50", subject:"Env Management", detail:"Case study & essay style practice" }
+        ]
+      },
+      {
+        dateISO: "2027-01-24", dateLabel: "Sun 24 Jan",
+        tasks: [
+          { id:"t139", start:"15:00", end:"16:30", subject:"Physics", detail:"Full past paper timed + marking" },
+          { id:"t140", start:"16:40", end:"17:50", subject:"Islamiyat", detail:"Full past paper style questions" },
+          { id:"t141", start:"18:00", end:"18:50", subject:"Maths", detail:"Full paper practice" }
+        ]
+      },
+      {
+        dateISO: "2027-01-25", dateLabel: "Mon 25 Jan",
+        tasks: [
+          { id:"t142", start:"17:00", end:"18:20", subject:"Computer Science", detail:"Full past paper practice" },
+          { id:"t143", start:"18:25", end:"19:10", subject:"Biology", detail:"Error analysis from weekend paper" },
+          { id:"t144", start:"19:15", end:"19:40", subject:"English", detail:"Paper 1 timed section" }
+        ]
+      },
+      {
+        dateISO: "2027-01-26", dateLabel: "Tue 26 Jan",
+        tasks: [
+          { id:"t145", start:"17:00", end:"18:20", subject:"Chemistry", detail:"Error analysis + weak topics" },
+          { id:"t146", start:"18:25", end:"19:10", subject:"Physics", detail:"Error analysis + weak topics" },
+          { id:"t147", start:"19:15", end:"19:40", subject:"Islamiyat", detail:"Weak passage / Hadith revision" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "wk8",
+    label: "Week 8 · 27 Jan – 2 Feb",
+    days: [
+      {
+        dateISO: "2027-01-27", dateLabel: "Wed 27 Jan",
+        tasks: [
+          { id:"t148", start:"17:00", end:"18:20", subject:"Biology", detail:"Targeted revision — inheritance, immunity, transport" },
+          { id:"t149", start:"18:25", end:"19:10", subject:"Env Management", detail:"Full review + past questions" },
+          { id:"t150", start:"19:15", end:"19:40", subject:"Maths", detail:"Weak topics drill" }
+        ]
+      },
+      {
+        dateISO: "2027-01-28", dateLabel: "Thu 28 Jan",
+        tasks: [
+          { id:"t151", start:"17:00", end:"18:20", subject:"Chemistry", detail:"Organic + stoichiometry + practicals" },
+          { id:"t152", start:"18:25", end:"19:10", subject:"Physics", detail:"Waves + electricity deep drill" },
+          { id:"t153", start:"19:15", end:"19:40", subject:"English", detail:"Full directed writing" }
+        ]
+      },
+      {
+        dateISO: "2027-01-29", dateLabel: "Fri 29 Jan",
+        tasks: [
+          { id:"t154", start:"17:00", end:"18:20", subject:"Islamiyat", detail:"Complete Qur’an / Hadith / history pass" },
+          { id:"t155", start:"18:25", end:"19:10", subject:"Computer Science", detail:"Algorithms + Boolean + databases drill" },
+          { id:"t156", start:"19:15", end:"19:40", subject:"Biology", detail:"Quick diagram & definition check" }
+        ]
+      },
+      {
+        dateISO: "2027-01-30", dateLabel: "Sat 30 Jan",
+        tasks: [
+          { id:"t157", start:"15:00", end:"16:30", subject:"Biology", detail:"Full timed past paper + mark scheme" },
+          { id:"t158", start:"16:40", end:"17:50", subject:"Chemistry", detail:"Full timed past paper + mark scheme" },
+          { id:"t159", start:"18:00", end:"18:50", subject:"Physics", detail:"Key equations & graphs rapid review" }
+        ]
+      },
+      {
+        dateISO: "2027-01-31", dateLabel: "Sun 31 Jan",
+        tasks: [
+          { id:"t160", start:"15:00", end:"16:30", subject:"Physics", detail:"Full timed past paper + mark scheme" },
+          { id:"t161", start:"16:40", end:"17:50", subject:"Islamiyat", detail:"Full timed past paper style" },
+          { id:"t162", start:"18:00", end:"18:50", subject:"Maths + CS", detail:"Mixed past paper practice" }
+        ]
+      },
+      {
+        dateISO: "2027-02-01", dateLabel: "Mon 1 Feb",
+        tasks: [
+          { id:"t163", start:"17:00", end:"18:20", subject:"Env Management", detail:"Full past paper style + case studies" },
+          { id:"t164", start:"18:25", end:"19:10", subject:"English", detail:"Paper 1 + Paper 2 timed sections" },
+          { id:"t165", start:"19:15", end:"19:40", subject:"Review", detail:"Note weak topics list for Phase 2" }
+        ]
+      },
+      {
+        dateISO: "2027-02-02", dateLabel: "Tue 2 Feb",
+        tasks: [
+          { id:"t166", start:"17:00", end:"18:20", subject:"Biology", detail:"Error log review + targeted questions" },
+          { id:"t167", start:"18:25", end:"19:10", subject:"Chemistry", detail:"Error log review + targeted questions" },
+          { id:"t168", start:"19:15", end:"19:40", subject:"Physics", detail:"Error log review" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "wk9",
+    label: "Week 9 · 3–9 Feb",
+    days: [
+      {
+        dateISO: "2027-02-03", dateLabel: "Wed 3 Feb",
+        tasks: [
+          { id:"t169", start:"17:00", end:"18:20", subject:"Islamiyat", detail:"Weak themes / history deep dive" },
+          { id:"t170", start:"18:25", end:"19:10", subject:"Maths", detail:"Full paper timed" },
+          { id:"t171", start:"19:15", end:"19:40", subject:"Computer Science", detail:"Weak topic practice" }
+        ]
+      },
+      {
+        dateISO: "2027-02-04", dateLabel: "Thu 4 Feb",
+        tasks: [
+          { id:"t172", start:"17:00", end:"18:20", subject:"Biology", detail:"Another full past paper (different year)" },
+          { id:"t173", start:"18:25", end:"19:10", subject:"Chemistry", detail:"Another full past paper" },
+          { id:"t174", start:"19:15", end:"19:40", subject:"English", detail:"Light language practice" }
+        ]
+      },
+      {
+        dateISO: "2027-02-05", dateLabel: "Fri 5 Feb",
+        tasks: [
+          { id:"t175", start:"17:00", end:"18:20", subject:"Physics", detail:"Another full past paper" },
+          { id:"t176", start:"18:25", end:"19:10", subject:"Env Management", detail:"Past paper + essay planning" },
+          { id:"t177", start:"19:15", end:"19:40", subject:"Islamiyat", detail:"Rapid recall of 15 passages + Hadiths" }
+        ]
+      },
+      {
+        dateISO: "2027-02-06", dateLabel: "Sat 6 Feb",
+        tasks: [
+          { id:"t178", start:"15:00", end:"16:40", subject:"Biology + Chemistry", detail:"Marking & detailed error analysis of recent papers" },
+          { id:"t179", start:"16:50", end:"18:10", subject:"Physics + Islam", detail:"Marking & detailed error analysis" },
+          { id:"t180", start:"18:20", end:"18:50", subject:"Mindset", detail:"Update weak-topic list & plan next 2 weeks" }
+        ]
+      },
+      {
+        dateISO: "2027-02-07", dateLabel: "Sun 7 Feb",
+        tasks: [
+          { id:"t181", start:"15:00", end:"16:30", subject:"All Sciences", detail:"Mixed short questions across Bio/Chem/Phys" },
+          { id:"t182", start:"16:40", end:"17:50", subject:"Islamiyat + EM", detail:"Mixed questions + essay outlines" },
+          { id:"t183", start:"18:00", end:"18:50", subject:"Maths + CS + English", detail:"Short mixed practice" }
+        ]
+      },
+      {
+        dateISO: "2027-02-08", dateLabel: "Mon 8 Feb",
+        tasks: [
+          { id:"t184", start:"17:00", end:"18:20", subject:"Biology", detail:"Targeted weak chapters only" },
+          { id:"t185", start:"18:25", end:"19:10", subject:"Chemistry", detail:"Targeted weak chapters only" },
+          { id:"t186", start:"19:15", end:"19:40", subject:"Physics", detail:"Targeted weak chapters only" }
+        ]
+      },
+      {
+        dateISO: "2027-02-09", dateLabel: "Tue 9 Feb",
+        tasks: [
+          { id:"t187", start:"17:00", end:"18:20", subject:"Islamiyat", detail:"Full set of passages + Hadiths rapid fire" },
+          { id:"t188", start:"18:25", end:"19:10", subject:"Env Management", detail:"Full topic rapid review" },
+          { id:"t189", start:"19:15", end:"19:40", subject:"English", detail:"One directed writing + one narrative plan" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "wk10",
+    label: "Week 10 · 10–16 Feb",
+    days: [
+      {
+        dateISO: "2027-02-10", dateLabel: "Wed 10 Feb",
+        tasks: [
+          { id:"t190", start:"17:00", end:"18:20", subject:"Biology", detail:"Final content polish + hard past questions" },
+          { id:"t191", start:"18:25", end:"19:10", subject:"Chemistry", detail:"Final content polish + hard past questions" },
+          { id:"t192", start:"19:15", end:"19:40", subject:"Maths", detail:"Hard questions drill" }
+        ]
+      },
+      {
+        dateISO: "2027-02-11", dateLabel: "Thu 11 Feb",
+        tasks: [
+          { id:"t193", start:"17:00", end:"18:20", subject:"Physics", detail:"Final content polish + hard past questions" },
+          { id:"t194", start:"18:25", end:"19:10", subject:"Islamiyat", detail:"Final content polish" },
+          { id:"t195", start:"19:15", end:"19:40", subject:"Computer Science", detail:"Final content polish" }
+        ]
+      },
+      {
+        dateISO: "2027-02-12", dateLabel: "Fri 12 Feb",
+        tasks: [
+          { id:"t196", start:"17:00", end:"18:20", subject:"Env Management", detail:"Final content polish + past questions" },
+          { id:"t197", start:"18:25", end:"19:10", subject:"English", detail:"Full Paper 1 practice" },
+          { id:"t198", start:"19:15", end:"19:40", subject:"All", detail:"Formula / definition / passage memory" }
+        ]
+      },
+      {
+        dateISO: "2027-02-13", dateLabel: "Sat 13 Feb",
+        tasks: [
+          { id:"t199", start:"15:00", end:"16:40", subject:"Biology", detail:"Full timed paper + full mark scheme study" },
+          { id:"t200", start:"16:50", end:"18:20", subject:"Chemistry", detail:"Full timed paper + full mark scheme study" },
+          { id:"t201", start:"18:30", end:"19:00", subject:"Review", detail:"Update final weak list" }
+        ]
+      },
+      {
+        dateISO: "2027-02-14", dateLabel: "Sun 14 Feb",
+        tasks: [
+          { id:"t202", start:"15:00", end:"16:40", subject:"Physics", detail:"Full timed paper + mark scheme" },
+          { id:"t203", start:"16:50", end:"18:10", subject:"Islamiyat", detail:"Full timed paper style + mark" },
+          { id:"t204", start:"18:20", end:"19:00", subject:"Maths + EM", detail:"Timed sections" }
+        ]
+      },
+      {
+        dateISO: "2027-02-15", dateLabel: "Mon 15 Feb",
+        tasks: [
+          { id:"t205", start:"17:00", end:"18:20", subject:"Computer Science + English", detail:"Full past paper practice" },
+          { id:"t206", start:"18:25", end:"19:10", subject:"Biology", detail:"Error analysis" },
+          { id:"t207", start:"19:15", end:"19:40", subject:"Chemistry", detail:"Error analysis" }
+        ]
+      },
+      {
+        dateISO: "2027-02-16", dateLabel: "Tue 16 Feb",
+        tasks: [
+          { id:"t208", start:"17:00", end:"18:20", subject:"Physics + Islam", detail:"Error analysis of weekend papers" },
+          { id:"t209", start:"18:25", end:"19:10", subject:"All subjects", detail:"Final content checklist — any gaps?" },
+          { id:"t210", start:"19:15", end:"19:40", subject:"Mindset", detail:"Prepare for pure past-paper Phase 2" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "phase2a",
+    label: "Phase 2A · 17–23 Feb",
+    days: [
+      {
+        dateISO: "2027-02-17", dateLabel: "Wed 17 Feb",
+        tasks: [
+          { id:"t211", start:"17:00", end:"18:30", subject:"Biology", detail:"Full timed past paper + detailed marking" },
+          { id:"t212", start:"18:35", end:"19:20", subject:"Chemistry", detail:"Half paper or targeted questions" },
+          { id:"t213", start:"19:25", end:"19:45", subject:"Notes", detail:"Write error log & revise 3 weak points" }
+        ]
+      },
+      {
+        dateISO: "2027-02-18", dateLabel: "Thu 18 Feb",
+        tasks: [
+          { id:"t214", start:"17:00", end:"18:30", subject:"Physics", detail:"Full timed past paper + detailed marking" },
+          { id:"t215", start:"18:35", end:"19:20", subject:"Islamiyat", detail:"Full paper style + marking" },
+          { id:"t216", start:"19:25", end:"19:45", subject:"Notes", detail:"Error log + weak points" }
+        ]
+      },
+      {
+        dateISO: "2027-02-19", dateLabel: "Fri 19 Feb",
+        tasks: [
+          { id:"t217", start:"17:00", end:"18:30", subject:"Chemistry", detail:"Full timed past paper + detailed marking" },
+          { id:"t218", start:"18:35", end:"19:20", subject:"Env Management", detail:"Past paper + case study" },
+          { id:"t219", start:"19:25", end:"19:45", subject:"Notes", detail:"Error log" }
+        ]
+      },
+      {
+        dateISO: "2027-02-20", dateLabel: "Sat 20 Feb",
+        tasks: [
+          { id:"t220", start:"14:30", end:"16:30", subject:"Biology", detail:"Full Paper 1 + Paper 2 style (long session)" },
+          { id:"t221", start:"16:45", end:"18:15", subject:"Maths", detail:"Full timed paper" },
+          { id:"t222", start:"18:25", end:"19:00", subject:"Review", detail:"Mark everything thoroughly" }
+        ]
+      },
+      {
+        dateISO: "2027-02-21", dateLabel: "Sun 21 Feb",
+        tasks: [
+          { id:"t223", start:"14:30", end:"16:30", subject:"Physics + Chemistry", detail:"Two half/full papers + marking" },
+          { id:"t224", start:"16:45", end:"18:00", subject:"Islamiyat + EM", detail:"Papers + essay practice" },
+          { id:"t225", start:"18:10", end:"19:00", subject:"English + CS", detail:"Timed sections" }
+        ]
+      },
+      {
+        dateISO: "2027-02-22", dateLabel: "Mon 22 Feb",
+        tasks: [
+          { id:"t226", start:"17:00", end:"18:30", subject:"Biology", detail:"Weak topics only — targeted past questions" },
+          { id:"t227", start:"18:35", end:"19:20", subject:"Chemistry", detail:"Weak topics only" },
+          { id:"t228", start:"19:25", end:"19:45", subject:"Physics", detail:"Weak topics only" }
+        ]
+      },
+      {
+        dateISO: "2027-02-23", dateLabel: "Tue 23 Feb",
+        tasks: [
+          { id:"t229", start:"17:00", end:"18:30", subject:"Islamiyat", detail:"Weak passages / history / Hadiths" },
+          { id:"t230", start:"18:35", end:"19:20", subject:"Env + Maths + CS", detail:"Weak areas drill" },
+          { id:"t231", start:"19:25", end:"19:45", subject:"English", detail:"One full directed writing" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "phase2b",
+    label: "Phase 2B · 24 Feb – 2 Mar",
+    days: [
+      {
+        dateISO: "2027-02-24", dateLabel: "Wed 24 Feb",
+        tasks: [
+          { id:"t232", start:"17:00", end:"18:40", subject:"Biology", detail:"Full timed paper (new year) + mark" },
+          { id:"t233", start:"18:45", end:"19:30", subject:"Chemistry", detail:"Full timed paper + mark" },
+          { id:"t234", start:"19:30", end:"19:45", subject:"Quick", detail:"3 key takeaways written" }
+        ]
+      },
+      {
+        dateISO: "2027-02-25", dateLabel: "Thu 25 Feb",
+        tasks: [
+          { id:"t235", start:"17:00", end:"18:40", subject:"Physics", detail:"Full timed paper + mark" },
+          { id:"t236", start:"18:45", end:"19:30", subject:"Islamiyat", detail:"Full paper style + mark" },
+          { id:"t237", start:"19:30", end:"19:45", subject:"Quick", detail:"3 key takeaways" }
+        ]
+      },
+      {
+        dateISO: "2027-02-26", dateLabel: "Fri 26 Feb",
+        tasks: [
+          { id:"t238", start:"17:00", end:"18:40", subject:"Env Management", detail:"Full past paper style + mark" },
+          { id:"t239", start:"18:45", end:"19:30", subject:"Maths + CS", detail:"Full papers / sections" },
+          { id:"t240", start:"19:30", end:"19:45", subject:"English", detail:"Light practice" }
+        ]
+      },
+      {
+        dateISO: "2027-02-27", dateLabel: "Sat 27 Feb",
+        tasks: [
+          { id:"t241", start:"14:30", end:"17:00", subject:"Mixed Sciences", detail:"Biology + Chemistry + Physics mixed papers" },
+          { id:"t242", start:"17:15", end:"18:45", subject:"Islam + EM", detail:"Full practice + marking" },
+          { id:"t243", start:"18:55", end:"19:20", subject:"Review", detail:"Update remaining weak list" }
+        ]
+      },
+      {
+        dateISO: "2027-02-28", dateLabel: "Sun 28 Feb",
+        tasks: [
+          { id:"t244", start:"14:30", end:"16:30", subject:"All subjects", detail:"Rapid mixed questions across everything" },
+          { id:"t245", start:"16:45", end:"18:15", subject:"Weakest 2 subjects", detail:"Deep targeted past papers" },
+          { id:"t246", start:"18:25", end:"19:10", subject:"Memory", detail:"Formulae, diagrams, Qur’an/Hadith recall" }
+        ]
+      },
+      {
+        dateISO: "2027-03-01", dateLabel: "Mon 1 Mar",
+        tasks: [
+          { id:"t247", start:"17:00", end:"18:30", subject:"Biology", detail:"Timed paper + immediate mark & notes" },
+          { id:"t248", start:"18:35", end:"19:20", subject:"Chemistry", detail:"Timed paper + mark" },
+          { id:"t249", start:"19:25", end:"19:45", subject:"Physics", detail:"Quick equations check" }
+        ]
+      },
+      {
+        dateISO: "2027-03-02", dateLabel: "Tue 2 Mar",
+        tasks: [
+          { id:"t250", start:"17:00", end:"18:30", subject:"Physics", detail:"Timed paper + mark" },
+          { id:"t251", start:"18:35", end:"19:20", subject:"Islamiyat", detail:"Timed paper style + mark" },
+          { id:"t252", start:"19:25", end:"19:45", subject:"EM / Maths", detail:"Short practice" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "final",
+    label: "Final Domain · 3–11 Mar",
+    days: [
+      {
+        dateISO: "2027-03-03", dateLabel: "Wed 3 Mar",
+        tasks: [
+          { id:"t253", start:"17:00", end:"18:30", subject:"Biology", detail:"Full paper + thorough analysis" },
+          { id:"t254", start:"18:35", end:"19:25", subject:"Chemistry", detail:"Full paper + analysis" },
+          { id:"t255", start:"19:25", end:"19:45", subject:"Mindset", detail:"Stay calm, trust the process" }
+        ]
+      },
+      {
+        dateISO: "2027-03-04", dateLabel: "Thu 4 Mar",
+        tasks: [
+          { id:"t256", start:"17:00", end:"18:30", subject:"Physics", detail:"Full paper + analysis" },
+          { id:"t257", start:"18:35", end:"19:25", subject:"Islamiyat", detail:"Full paper style + analysis" },
+          { id:"t258", start:"19:25", end:"19:45", subject:"English", detail:"Light directed writing" }
+        ]
+      },
+      {
+        dateISO: "2027-03-05", dateLabel: "Fri 5 Mar",
+        tasks: [
+          { id:"t259", start:"17:00", end:"18:30", subject:"Env + Maths + CS", detail:"Timed papers / sections" },
+          { id:"t260", start:"18:35", end:"19:25", subject:"Biology + Chem", detail:"Weakest remaining questions" },
+          { id:"t261", start:"19:25", end:"19:45", subject:"Memory", detail:"Key lists & diagrams" }
+        ]
+      },
+      {
+        dateISO: "2027-03-06", dateLabel: "Sat 6 Mar",
+        tasks: [
+          { id:"t262", start:"14:30", end:"16:30", subject:"Biology", detail:"Final full timed paper" },
+          { id:"t263", start:"16:45", end:"18:15", subject:"Chemistry", detail:"Final full timed paper" },
+          { id:"t264", start:"18:25", end:"19:10", subject:"Physics", detail:"Final equations & graphs check" }
+        ]
+      },
+      {
+        dateISO: "2027-03-07", dateLabel: "Sun 7 Mar",
+        tasks: [
+          { id:"t265", start:"14:30", end:"16:15", subject:"Physics + Islam", detail:"Final papers + marking" },
+          { id:"t266", start:"16:30", end:"17:45", subject:"EM + Maths + CS", detail:"Final practice" },
+          { id:"t267", start:"18:00", end:"18:50", subject:"English", detail:"Final directed + narrative polish" }
+        ]
+      },
+      {
+        dateISO: "2027-03-08", dateLabel: "Mon 8 Mar",
+        tasks: [
+          { id:"t268", start:"17:00", end:"18:20", subject:"All Sciences", detail:"Light mixed past questions only" },
+          { id:"t269", start:"18:25", end:"19:10", subject:"Islamiyat + EM", detail:"Light recall + one essay outline" },
+          { id:"t270", start:"19:15", end:"19:40", subject:"Memory", detail:"Qur’an passages, Hadiths, formulae, definitions" }
+        ]
+      },
+      {
+        dateISO: "2027-03-09", dateLabel: "Tue 9 Mar",
+        tasks: [
+          { id:"t271", start:"17:00", end:"18:15", subject:"Weakest subject", detail:"Very light targeted questions" },
+          { id:"t272", start:"18:20", end:"19:00", subject:"Second weakest", detail:"Light review" },
+          { id:"t273", start:"19:05", end:"19:35", subject:"Mindset", detail:"Sleep early, light walk, trust the Domain" }
+        ]
+      },
+      {
+        dateISO: "2027-03-10", dateLabel: "Wed 10 Mar",
+        tasks: [
+          { id:"t274", start:"17:00", end:"18:00", subject:"Quick Review", detail:"Flashcards / key lists only — no new content" },
+          { id:"t275", start:"18:05", end:"18:45", subject:"Memory", detail:"Diagrams, equations, passages" },
+          { id:"t276", start:"18:50", end:"19:20", subject:"Mindset", detail:"You have prepared. Rest well." }
+        ]
+      },
+      {
+        dateISO: "2027-03-11", dateLabel: "Thu 11 Mar",
+        tasks: [
+          { id:"t277", start:"17:00", end:"17:40", subject:"Final Glance", detail:"Only the most important formulae & lists" },
+          { id:"t278", start:"17:45", end:"18:15", subject:"Calm", detail:"Breathe. You expanded the Domain." },
+          { id:"t279", start:"18:20", end:"18:40", subject:"Rest", detail:"No new content. Sleep. You’ve got this." }
+        ]
+      }
+    ]
+  }
+];
+
+/* ============== STATE ============== */
+const STUDY_KEY = "mock_domain_study_v1";
+const HW_KEY = "mock_domain_hw_v1";
+
+function loadStudyState(){
+  try{ const raw = localStorage.getItem(STUDY_KEY); return raw ? JSON.parse(raw) : {}; }
+  catch(e){ return {}; }
+}
+function saveStudyState(s){ try{ localStorage.setItem(STUDY_KEY, JSON.stringify(s)); }catch(e){} }
+let studyState = loadStudyState();
+
+function loadHwList(){
+  try{ const raw = localStorage.getItem(HW_KEY); return raw ? JSON.parse(raw) : []; }
+  catch(e){ return []; }
+}
+function saveHwList(l){ try{ localStorage.setItem(HW_KEY, JSON.stringify(l)); }catch(e){} }
+let hwList = loadHwList();
+
+/* ============== HELPERS ============== */
+function fmtTime12(hhmm){
+  const [h,m] = hhmm.split(":").map(Number);
+  const period = h >= 12 ? "pm" : "am";
+  let h12 = h % 12; if(h12 === 0) h12 = 12;
+  return h12 + (m ? ":" + String(m).padStart(2,"0") : "") + " " + period;
+}
+function timeRangeLabel(t){ return fmtTime12(t.start) + " – " + fmtTime12(t.end); }
+function endDateTime(day, t){ return new Date(day.dateISO + "T" + t.end + ":00"); }
+
+function computeStatus(day, t){
+  const rec = studyState[t.id];
+  if(!rec || !rec.checked || !rec.completedAt) return null;
+  const end = endDateTime(day, t);
+  const completed = new Date(rec.completedAt);
+  const diffMin = Math.round((completed - end) / 60000);
+  if(diffMin <= -2) return { kind:"early", text:"Finished " + Math.abs(diffMin) + " min early" };
+  if(diffMin >= 2) return { kind:"late", text:"Finished " + diffMin + " min late" };
+  return { kind:"ontime", text:"Finished on time" };
+}
+function dayStats(day){
+  const total = day.tasks.length;
+  const done = day.tasks.filter(t => studyState[t.id] && studyState[t.id].checked).length;
+  return { total, done };
+}
+function weekStats(week){
+  let total=0, done=0;
+  week.days.forEach(day => { const s = dayStats(day); total += s.total; done += s.done; });
+  return { total, done };
+}
+function overallStudyStats(){
+  let total=0, done=0;
+  studyWeeks.forEach(w => { const s = weekStats(w); total += s.total; done += s.done; });
+  return { total, done };
+}
+function overallHwStats(){
+  const total = hwList.length;
+  const done = hwList.filter(h => h.checked).length;
+  return { total, done };
+}
+
+/* ============== RENDER: STUDY ============== */
+let activeWeekId = "wk1";
+
+function renderWeekNav(){
+  const nav = document.getElementById("weekNav");
+  nav.innerHTML = "";
+  studyWeeks.forEach(week => {
+    const s = weekStats(week);
+    const btn = document.createElement("button");
+    btn.className = "week-btn" + (week.id === activeWeekId ? " active" : "");
+    btn.innerHTML = week.label + '<span class="tag">' + s.done + "/" + s.total + "</span>";
+    btn.addEventListener("click", () => { activeWeekId = week.id; renderStudy(); });
+    nav.appendChild(btn);
+  });
+}
+
+function toggleStudyTask(day, t){
+  const rec = studyState[t.id] || {};
+  if(rec.checked){
+    studyState[t.id] = { checked:false };
+  }else{
+    studyState[t.id] = { checked:true, completedAt: new Date().toISOString() };
+    showToast(pickCheer());
+  }
+  saveStudyState(studyState);
+  renderStudy();
+  renderOverall();
+}
+
+function renderDayBlock(day){
+  const block = document.createElement("div");
+  block.className = "day-block";
+  const s = dayStats(day);
+  const pct = s.total ? Math.round((s.done/s.total)*100) : 0;
+
+  const head = document.createElement("div");
+  head.className = "day-head";
+  head.innerHTML = "<h2>" + day.dateLabel + "</h2>" +
+    '<div class="day-progress"><b>' + s.done + "</b> of " + s.total + " done</div>";
+  block.appendChild(head);
+
+  const bar = document.createElement("div");
+  bar.className = "bar";
+  bar.innerHTML = '<div class="bar-fill" style="width:' + pct + '%"></div>';
+  block.appendChild(bar);
+
+  const ul = document.createElement("ul");
+  ul.className = "tasks";
+  day.tasks.forEach(t => {
+    const rec = studyState[t.id];
+    const isDone = !!(rec && rec.checked);
+    const li = document.createElement("li");
+    li.className = "task" + (isDone ? " done" : "");
+
+    const chk = document.createElement("button");
+    chk.className = "chk";
+    chk.textContent = isDone ? "✓" : "";
+    chk.addEventListener("click", () => toggleStudyTask(day, t));
+
+    const body = document.createElement("div");
+    body.className = "task-body";
+    body.innerHTML =
+      '<div class="task-top"><span class="time-range">' + timeRangeLabel(t) + '</span></div>' +
+      '<div class="subject-line"><span class="subject-tag">' + t.subject + '</span> · ' + t.detail + '</div>';
+
+    const status = computeStatus(day, t);
+    if(status){
+      const badge = document.createElement("div");
+      badge.className = "status " + status.kind;
+      badge.textContent = status.text;
+      body.appendChild(badge);
+    }
+
+    li.appendChild(chk);
+    li.appendChild(body);
+    ul.appendChild(li);
+  });
+  block.appendChild(ul);
+  return block;
+}
+
+function renderStudy(){
+  renderWeekNav();
+  const container = document.getElementById("weekContainer");
+  container.innerHTML = "";
+  const week = studyWeeks.find(w => w.id === activeWeekId);
+
+  const bannerText = {
+    wk1: "<b>Domain Expansion begins:</b> Easy start with foundational chapters. Priority subjects get the longest blocks. End every session by writing 3–5 key points or doing 2–3 practice questions.",
+    wk2: "<b>Tip:</b> Keep a small notebook of weak areas. Review it every Sunday. Sleep and short walks between sessions help retention.",
+    wk3: "<b>Momentum:</b> You are deep into the core topics. Protect the priority blocks — Biology, Chemistry, Physics, Islam and EM.",
+    wk4: "<b>New year, same Domain:</b> Continue the grind. Topic past papers are already appearing — treat them seriously.",
+    wk5: "<b>Mid-content:</b> Coordination, electricity, metals and Hadiths. These are high-yield. Take extra care.",
+    wk6: "<b>Finishing content:</b> Inheritance, organic, nuclear, space, ecosystems. After this week the heavy past-paper phase approaches.",
+    wk7: "<b>Transition:</b> More full papers. Mark thoroughly. Error logs are your new best friend.",
+    wk8: "<b>Polish:</b> Targeted revision of weak areas while still doing full papers on weekends.",
+    wk9: "<b>Almost there:</b> Content is done. Focus is now on exam technique and speed.",
+    wk10: "<b>Last content week:</b> Final polish. From next week the Domain is pure past papers and revision.",
+    phase2a: "<b>PHASE 2 — PAST PAPERS ONLY:</b> Timed papers + thorough marking + error notes. Rotate the hard subjects heavily.",
+    phase2b: "<b>PHASE 2 continues:</b> More papers, deeper analysis of mistakes, targeted weak-topic sessions.",
+    final: "<b>FINAL DOMAIN:</b> Full papers early in the week, then lighter and lighter. By 10–11 March only calm recall and rest. You have prepared."
+  };
+  if(bannerText[week.id]){
+    const note = document.createElement("div");
+    note.className = "note-banner";
+    note.innerHTML = bannerText[week.id];
+    container.appendChild(note);
+  }
+
+  week.days.forEach(day => container.appendChild(renderDayBlock(day)));
+}
+
+/* ============== RENDER: HOMEWORK ============== */
+function addHomework(){
+  const textEl = document.getElementById("hwText");
+  const dateEl = document.getElementById("hwDate");
+  const text = textEl.value.trim();
+  if(!text) return;
+  const item = {
+    id: "hw-" + Date.now() + "-" + Math.floor(Math.random()*1000),
+    text: text,
+    dueDate: dateEl.value || null,
+    checked: false,
+    completedAt: null,
+    createdAt: new Date().toISOString(),
+  };
+  hwList.push(item);
+  saveHwList(hwList);
+  textEl.value = "";
+  dateEl.value = "";
+  renderHomework();
+  renderOverall();
+}
+
+function toggleHw(id){
+  const item = hwList.find(h => h.id === id);
+  if(!item) return;
+  if(item.checked){
+    item.checked = false; item.completedAt = null;
+  }else{
+    item.checked = true; item.completedAt = new Date().toISOString();
+    showToast(pickCheer());
+  }
+  saveHwList(hwList);
+  renderHomework();
+  renderOverall();
+}
+function deleteHw(id){
+  hwList = hwList.filter(h => h.id !== id);
+  saveHwList(hwList);
+  renderHomework();
+  renderOverall();
+}
+
+function hwStatus(item){
+  if(!item.checked || !item.completedAt) return null;
+  if(!item.dueDate) return { kind:"done", text:"Completed" };
+  const due = new Date(item.dueDate + "T23:59:59");
+  const completed = new Date(item.completedAt);
+  if(completed <= due) return { kind:"ontime", text:"Done on time" };
+  return { kind:"late", text:"Done late" };
+}
+
+function renderHomework(){
+  const container = document.getElementById("hwContainer");
+  container.innerHTML = "";
+  if(hwList.length === 0){
+    const empty = document.createElement("div");
+    empty.className = "hw-empty";
+    empty.textContent = "Nothing on the homework list yet — add your first task above.";
+    container.appendChild(empty);
+    return;
+  }
+
+  const groups = {};
+  hwList.forEach(item => {
+    const key = item.dueDate || "No date set";
+    if(!groups[key]) groups[key] = [];
+    groups[key].push(item);
+  });
+  const keys = Object.keys(groups).sort((a,b) => {
+    if(a === "No date set") return 1;
+    if(b === "No date set") return -1;
+    return a.localeCompare(b);
+  });
+
+  keys.forEach(key => {
+    const groupDiv = document.createElement("div");
+    groupDiv.className = "hw-group";
+    const label = key === "No date set" ? "No date set" :
+      new Date(key + "T00:00:00").toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long' });
+    groupDiv.innerHTML = "<h3>" + label + "</h3>";
+
+    groups[key].forEach(item => {
+      const status = hwStatus(item);
+      const row = document.createElement("div");
+      row.className = "hw-item" + (item.checked ? " done" : "");
+
+      const chk = document.createElement("button");
+      chk.className = "chk";
+      chk.textContent = item.checked ? "✓" : "";
+      chk.addEventListener("click", () => toggleHw(item.id));
+
+      const body = document.createElement("div");
+      body.className = "task-body";
+      body.innerHTML = '<div class="txt">' + item.text + '</div>';
+      if(status){
+        const badge = document.createElement("div");
+        badge.className = "status " + status.kind;
+        badge.textContent = status.text;
+        body.appendChild(badge);
+      }
+
+      const del = document.createElement("button");
+      del.className = "hw-del";
+      del.textContent = "✕";
+      del.addEventListener("click", () => deleteHw(item.id));
+
+      row.appendChild(chk);
+      row.appendChild(body);
+      row.appendChild(del);
+      groupDiv.appendChild(row);
+    });
+    container.appendChild(groupDiv);
+  });
+}
+
+/* ============== OVERALL RING + TABS ============== */
+let currentMainView = "study";
+function renderOverall(){
+  let total, done, label;
+  if(currentMainView === "study"){
+    const s = overallStudyStats(); total = s.total; done = s.done; label = "across the whole study plan";
+  }else{
+    const s = overallHwStats(); total = s.total; done = s.done; label = "homework tasks completed";
+  }
+  const pct = total ? Math.round((done/total)*100) : 0;
+  document.getElementById("overallPct").textContent = pct + "%";
+  document.getElementById("overallNum").textContent = done + " of " + total + (currentMainView === "study" ? " study blocks done" : " homework tasks done");
+  document.getElementById("overallLabel").textContent = label;
+  const circumference = 150.8;
+  const offset = circumference - (pct/100)*circumference;
+  document.getElementById("ringFill").style.strokeDashoffset = offset;
+}
+
+document.querySelectorAll(".mt-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".mt-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentMainView = btn.dataset.view;
+    document.getElementById("view-study").classList.toggle("active", currentMainView === "study");
+    document.getElementById("view-homework").classList.toggle("active", currentMainView === "homework");
+    document.getElementById("view-timer").classList.toggle("active", currentMainView === "timer");
+    document.getElementById("overallBar").style.display = (currentMainView === "timer") ? "none" : "flex";
+    renderOverall();
+  });
+});
+
+document.getElementById("hwAddBtn").addEventListener("click", addHomework);
+document.getElementById("hwText").addEventListener("keydown", (e) => { if(e.key === "Enter") addHomework(); });
+
+document.getElementById("resetStudyBtn").addEventListener("click", () => {
+  if(confirm("Clear all ticked study progress? This can't be undone.")){
+    studyState = {};
+    saveStudyState(studyState);
+    renderStudy();
+    renderOverall();
+  }
+});
+document.getElementById("resetHwBtn").addEventListener("click", () => {
+  if(confirm("Clear the entire homework list? This can't be undone.")){
+    hwList = [];
+    saveHwList(hwList);
+    renderHomework();
+    renderOverall();
+  }
+});
+
+/* ============== TOAST + FEED ============== */
+const feedHistory = [];
+function showToast(cheer){
+  const stack = document.getElementById("toastStack");
+  const toast = document.createElement("div");
+  toast.className = "toast";
+  toast.innerHTML =
+    '<div class="avatar" style="background:' + cheer.color + '">' + cheer.init + '</div>' +
+    '<div class="body"><div class="name">' + cheer.name + '</div><div class="msg">' + cheer.msg + '</div></div>' +
+    '<button class="close">✕</button>';
+  toast.querySelector(".close").addEventListener("click", () => toast.remove());
+  stack.appendChild(toast);
+  setTimeout(() => toast.remove(), 6500);
+
+  feedHistory.unshift(cheer);
+  if(feedHistory.length > 30) feedHistory.pop();
+  document.getElementById("bellBtn").classList.add("has-new");
+  renderFeed();
+}
+function renderFeed(){
+  const list = document.getElementById("feedList");
+  list.innerHTML = "";
+  feedHistory.forEach(c => {
+    const item = document.createElement("div");
+    item.className = "feed-item";
+    item.innerHTML =
+      '<div class="avatar" style="background:' + c.color + '">' + c.init + '</div>' +
+      '<div><div class="name">' + c.name + '</div><div class="msg">' + c.msg + '</div></div>';
+    list.appendChild(item);
+  });
+}
+document.getElementById("bellBtn").addEventListener("click", () => {
+  document.getElementById("feedPanel").classList.add("open");
+  document.getElementById("bellBtn").classList.remove("has-new");
+});
+document.getElementById("feedClose").addEventListener("click", () => {
+  document.getElementById("feedPanel").classList.remove("open");
+});
+
+/* ============== POMODORO TIMER ============== */
+const POMO_KEY = "mock_domain_pomo_v1";
+function defaultPomo(){
+  return {
+    workMin:25, shortMin:5, longMin:15, sessionsBeforeLong:4,
+    mode:"work", running:false, endTime:null,
+    remainingMs: 25*60*1000, sessionsCompleted:0,
+  };
+}
+function loadPomo(){
+  try{
+    const raw = localStorage.getItem(POMO_KEY);
+    if(!raw) return defaultPomo();
+    const parsed = JSON.parse(raw);
+    return Object.assign(defaultPomo(), parsed);
+  }catch(e){ return defaultPomo(); }
+}
+function savePomo(){ try{ localStorage.setItem(POMO_KEY, JSON.stringify(pomo)); }catch(e){} }
+let pomo = loadPomo();
+
+function pomoModeDuration(mode){
+  if(mode === "work") return pomo.workMin * 60000;
+  if(mode === "short") return pomo.shortMin * 60000;
+  return pomo.longMin * 60000;
+}
+function pomoModeLabel(mode){
+  if(mode === "work") return "WORK";
+  if(mode === "short") return "SHORT BREAK";
+  return "LONG BREAK";
+}
+function beep(){
+  try{
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [0, 0.22].forEach(delay => {
+      const o = ctx.createOscillator(); const g = ctx.createGain();
+      o.type = "sine"; o.frequency.value = 880;
+      o.connect(g); g.connect(ctx.destination);
+      g.gain.setValueAtTime(0.001, ctx.currentTime + delay);
+      g.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + delay + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.18);
+      o.start(ctx.currentTime + delay);
+      o.stop(ctx.currentTime + delay + 0.2);
+    });
+  }catch(e){}
+}
+function fmtClock(ms){
+  const total = Math.max(0, Math.round(ms/1000));
+  const m = Math.floor(total/60);
+  const s = total % 60;
+  return String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0");
+}
+function pomoRemaining(){
+  if(pomo.running && pomo.endTime){
+    return new Date(pomo.endTime) - new Date();
+  }
+  return pomo.remainingMs;
+}
+function pomoStart(){
+  if(pomo.running) return;
+  pomo.running = true;
+  pomo.endTime = new Date(Date.now() + pomo.remainingMs).toISOString();
+  savePomo();
+  renderTimer();
+}
+function pomoPause(){
+  if(!pomo.running) return;
+  pomo.remainingMs = Math.max(0, new Date(pomo.endTime) - new Date());
+  pomo.running = false;
+  pomo.endTime = null;
+  savePomo();
+  renderTimer();
+}
+function pomoReset(){
+  pomo.running = false;
+  pomo.endTime = null;
+  pomo.remainingMs = pomoModeDuration(pomo.mode);
+  savePomo();
+  renderTimer();
+}
+function pomoAdvance(){
+  if(pomo.mode === "work"){
+    pomo.sessionsCompleted += 1;
+    pomo.mode = (pomo.sessionsCompleted % pomo.sessionsBeforeLong === 0) ? "long" : "short";
+  }else{
+    pomo.mode = "work";
+  }
+  pomo.running = false;
+  pomo.endTime = null;
+  pomo.remainingMs = pomoModeDuration(pomo.mode);
+  savePomo();
+  beep();
+  showToast(pickCheer());
+  renderTimer();
+}
+function pomoTick(){
+  if(pomo.running){
+    const rem = pomoRemaining();
+    if(rem <= 0){
+      pomoAdvance();
+    }else if(currentMainView === "timer"){
+      document.getElementById("timerDisplay").textContent = fmtClock(rem);
+    }
+  }
+}
+function renderTimer(){
+  const modeLabelEl = document.getElementById("timerModeLabel");
+  modeLabelEl.textContent = pomoModeLabel(pomo.mode);
+  modeLabelEl.className = "timer-mode" + (pomo.mode === "short" ? " short" : pomo.mode === "long" ? " long" : "");
+  document.getElementById("timerDisplay").textContent = fmtClock(pomoRemaining());
+  document.getElementById("timerStartBtn").style.display = pomo.running ? "none" : "inline-block";
+  document.getElementById("timerPauseBtn").style.display = pomo.running ? "inline-block" : "none";
+  document.getElementById("timerSub").textContent = pomo.sessionsCompleted + " focus session" + (pomo.sessionsCompleted === 1 ? "" : "s") + " completed today";
+
+  const dotsEl = document.getElementById("timerDots");
+  dotsEl.innerHTML = "";
+  const posInCycle = pomo.sessionsCompleted % pomo.sessionsBeforeLong;
+  for(let i=0;i<pomo.sessionsBeforeLong;i++){
+    const dot = document.createElement("span");
+    dot.className = "dotc" + (i < posInCycle ? " filled" : "");
+    dotsEl.appendChild(dot);
+  }
+
+  if(!pomo.running){
+    document.getElementById("setWork").value = pomo.workMin;
+    document.getElementById("setShort").value = pomo.shortMin;
+    document.getElementById("setLong").value = pomo.longMin;
+    document.getElementById("setCycle").value = pomo.sessionsBeforeLong;
+  }
+}
+function applyPomoSettings(){
+  if(pomo.running) return;
+  pomo.workMin = Math.max(1, parseInt(document.getElementById("setWork").value) || pomo.workMin);
+  pomo.shortMin = Math.max(1, parseInt(document.getElementById("setShort").value) || pomo.shortMin);
+  pomo.longMin = Math.max(1, parseInt(document.getElementById("setLong").value) || pomo.longMin);
+  pomo.sessionsBeforeLong = Math.max(1, parseInt(document.getElementById("setCycle").value) || pomo.sessionsBeforeLong);
+  pomo.remainingMs = pomoModeDuration(pomo.mode);
+  savePomo();
+  renderTimer();
+}
+
+document.getElementById("timerStartBtn").addEventListener("click", pomoStart);
+document.getElementById("timerPauseBtn").addEventListener("click", pomoPause);
+document.getElementById("timerResetBtn").addEventListener("click", pomoReset);
+document.getElementById("timerSkipBtn").addEventListener("click", pomoAdvance);
+["setWork","setShort","setLong","setCycle"].forEach(id => {
+  document.getElementById(id).addEventListener("change", applyPomoSettings);
+});
+
+setInterval(pomoTick, 1000);
+
+/* ============== INIT ============== */
+renderStudy();
+renderHomework();
+renderOverall();
+renderTimer();
+setTimeout(() => { showToast(pickCheer()); }, 800);
+</script>
+
+</body>
+</html>
